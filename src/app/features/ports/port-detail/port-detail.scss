@@ -1,0 +1,107 @@
+@use '../../../shared/styles/variables' as *;
+@use '../../../shared/styles/mixins' as *;
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: $color-text-secondary;
+  margin-bottom: 20px;
+  @include focus-visible;
+
+  &:hover {
+    color: $color-primary;
+  }
+}
+
+.port-header {
+  margin-bottom: 32px;
+}
+
+.port-header__title-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 4px;
+
+  h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: $color-text;
+  }
+}
+
+.port-header__country {
+  font-size: 14px;
+  color: $color-text-secondary;
+  margin-bottom: 12px;
+}
+
+.port-header__description {
+  font-size: 14px;
+  line-height: 1.6;
+  color: $color-text;
+  max-width: 720px;
+  margin-bottom: 24px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  min-height: 100px;
+
+  @include respond-to($bp-tablet) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  @include respond-to($bp-desktop) {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  background: $color-bg-white;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  justify-content: space-evenly;
+
+}
+
+.stat-card--highlight {
+  border-color: $color-primary;
+  background: $color-primary-light;
+}
+
+.stat-card__value {
+  font-size: 24px;
+  font-weight: 700;
+  color: $color-text;
+}
+
+.stat-card__label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: $color-text-secondary;
+  margin-top: 4px;
+}
+
+.section-title {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  color: $color-text;
+}
+
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100px;
+  color: $color-text-secondary;
+}

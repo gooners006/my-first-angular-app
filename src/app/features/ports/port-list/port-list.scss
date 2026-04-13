@@ -1,0 +1,32 @@
+@use '../../../shared/styles/variables' as *;
+@use '../../../shared/styles/mixins' as *;
+
+.page-title {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 24px;
+  color: $color-text;
+}
+
+.port-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+
+  @include respond-to($bp-tablet) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include respond-to($bp-desktop) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+  color: $color-text-secondary;
+  font-size: 14px;
+}

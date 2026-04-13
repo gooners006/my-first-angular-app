@@ -1,0 +1,62 @@
+@use '../../../../shared/styles/variables' as *;
+@use '../../../../shared/styles/mixins' as *;
+
+.card {
+  display: block;
+  padding: 20px;
+  background: $color-bg-white;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  transition:
+    box-shadow 0.15s,
+    border-color 0.15s;
+  @include focus-visible;
+
+  &:hover {
+    box-shadow: $shadow-md;
+    border-color: color-mix(in srgb, $color-border, #000 10%);
+  }
+}
+
+.card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.card__name {
+  font-size: 16px;
+  font-weight: 600;
+  color: $color-text;
+}
+
+.card__country {
+  font-size: 13px;
+  color: $color-text-secondary;
+  margin-bottom: 16px;
+}
+
+.card__stats {
+  display: flex;
+  gap: 16px;
+}
+
+.card__stat {
+  display: flex;
+  flex-direction: column;
+}
+
+.card__stat-value {
+  font-size: 18px;
+  font-weight: 600;
+  color: $color-text;
+}
+
+.card__stat-label {
+  font-size: 11px;
+  color: $color-text-secondary;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}

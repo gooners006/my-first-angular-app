@@ -1,0 +1,76 @@
+@use '../../shared/styles/variables' as *;
+@use '../../shared/styles/mixins' as *;
+
+.sidebar__overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.3);
+  z-index: 10;
+
+  @include respond-to($bp-tablet) {
+    display: none;
+  }
+}
+
+.sidebar {
+  position: fixed;
+  top: $header-height;
+  left: 0;
+  bottom: 0;
+  height: 100%;
+  width: $sidebar-width;
+  background: $color-bg-white;
+  border-right: 1px solid $color-border;
+  padding: 16px 0;
+  z-index: 11;
+  transform: translateX(-100%);
+  transition: transform 0.2s ease;
+  overflow-y: auto;
+
+  @include respond-to($bp-tablet) {
+    position: static;
+    transform: none;
+    z-index: auto;
+  }
+
+  &--open {
+    transform: translateX(0);
+  }
+}
+
+.sidebar__list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sidebar__link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 20px;
+  font-size: 14px;
+  color: $color-text-secondary;
+  border-left: 3px solid transparent;
+  transition:
+    background 0.15s,
+    color 0.15s;
+  @include focus-visible;
+
+  &:hover {
+    background: $color-bg-hover;
+    color: $color-text;
+  }
+
+  &--active {
+    color: $color-text;
+    border-left-color: $color-primary;
+    font-weight: 500;
+  }
+}
+
+.sidebar__icon {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}

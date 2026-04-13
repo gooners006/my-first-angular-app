@@ -1,0 +1,36 @@
+@use 'shared/styles/variables' as *;
+@use 'shared/styles/mixins' as *;
+
+.shell {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+
+  @include respond-to($bp-tablet) {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    grid-template-columns: $sidebar-width 1fr;
+    grid-template-areas:
+      'header header'
+      'sidebar content';
+  }
+}
+
+.shell__header {
+  grid-area: header;
+}
+
+.shell__sidebar {
+  grid-area: sidebar;
+}
+
+.shell__content {
+  grid-area: content;
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px 16px;
+
+  @include respond-to($bp-tablet) {
+    padding: 24px 32px;
+  }
+}
